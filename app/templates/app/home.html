@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+</head>
+
+<body>
+    <div class="container mt-5">
+        <h1 class="mb-5 text-center text-white bg-primary p-3">Book Database Management System Capstone Project-1</h1>
+        <a href="{% url 'add_book' %}" class="btn btn-success mb-3">Add Book</a>
+
+        <form method="post" action="{% url 'logout' %}" style="display:inline">
+            {% csrf_token %}
+            <button type="submit" class="btn btn-secondary mb-3">LOGOUT</button>
+        </form>
+        <table class="table table-bordered border-danger table-hover">
+            <thead>
+                <tr>
+                    <th>SNO</th>
+                    <th>Book_category</th>
+                    <th>Subject</th>
+                    <th>Book_title</th>
+                    <th>Author</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for x in books %}
+                <tr>
+                    <td>{{x.id}}</td>
+                    <td><a href="{% url 'book_detail' x.id %}">{{x.Book_category}}</a></td>
+                    <td>{{x.Subject}}</td>
+                    <td>{{x.Book_title}}</td>
+                    <td>{{x.Author}}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    <div>
+        <footer class="text-center bg-warning p-3">
+            <h3>Copyright &copy: Book Database</h3>
+            <h6>All Rights Reserved</h6>
+            <h5>Developed and Maintained By S.Mounavi</h5>
+        </footer>
+    </div>
+</body>
+
+</html>
